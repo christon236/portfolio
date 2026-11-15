@@ -1,7 +1,8 @@
 import React from 'react';
-import { Send } from 'lucide-react';
+import { Send, Mail, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { contactData } from '../../data/portfolioData';
+import { contactData, profile } from '../../data/portfolioData';
+import { Button } from '../ui/Button';
 import { GlassPanel } from '../ui/GlassPanel';
 import { ContactCard } from '../ui/ContactCard';
 
@@ -25,11 +26,11 @@ export const Contact: React.FC = () => {
               </h2>
             </div>
             <p className="text-xs md:text-sm text-[#A7ADB5] font-sans">
-              Let's build something amazing together. Feel free to reach out!
+              Open to Python Django Developer roles. Immediate joiner. Call, WhatsApp or email.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {contactData.map((contact, index) => (
               <ContactCard
                 key={contact.type}
@@ -37,6 +38,28 @@ export const Contact: React.FC = () => {
                 index={index}
               />
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-white/[0.06]">
+            <Button
+              href={`mailto:${profile.email}?subject=Python%20Django%20Developer%20opportunity`}
+              variant="primary"
+              size="md"
+              icon={<Mail className="w-4 h-4" />}
+              className="rounded-xl"
+            >
+              Email Me
+            </Button>
+            <Button
+              href={profile.resumeUrl}
+              download={profile.resumeFileName}
+              variant="secondary"
+              size="md"
+              icon={<Download className="w-4 h-4 text-slate-300" />}
+              className="rounded-xl"
+            >
+              Download Resume
+            </Button>
           </div>
         </GlassPanel>
       </motion.div>

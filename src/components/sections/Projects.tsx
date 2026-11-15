@@ -20,7 +20,7 @@ export const Projects: React.FC = () => {
             icon={<FolderGit2 className="w-5 h-5" />}
             title="FEATURED PROJECTS"
             action={{
-              label: 'View All Projects →',
+              label: 'More on GitHub →',
               href: 'https://github.com/christon236',
             }}
           />

@@ -1,24 +1,26 @@
 ﻿import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
+import { profile } from '../../data/portfolioData';
+import type { Page } from '../../App';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { Button } from '../ui/Button';
 
 interface NavbarProps {
-  currentPage: 'home' | 'connect';
+  currentPage: Page;
   onNavigate: (page: 'home' | 'connect', sectionId?: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const homeSectionIds = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+  const homeSectionIds = ['home', 'about', 'projects', 'experience', 'skills', 'contact'];
   const activeHomeSection = useActiveSection(homeSectionIds, 150);
 
   const navItems = [
     { label: 'Home', sectionId: 'home' },
     { label: 'About', sectionId: 'about' },
-    { label: 'Skills', sectionId: 'skills' },
     { label: 'Projects', sectionId: 'projects' },
     { label: 'Experience', sectionId: 'experience' },
+    { label: 'Skills', sectionId: 'skills' },
     { label: 'Connect', page: 'connect' as const },
   ];
 
@@ -45,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <span className="text-[#EF3F3F] group-hover:scale-110 transition-transform duration-200">C</span>
           </span>
           <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-white hidden sm:inline-block">
-            JOHN CHRISTAN
+            JOHN CHRISTAN J
           </span>
         </button>
 
@@ -79,6 +81,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
         {/* Right: Actions */}
         <div className="flex items-center gap-3 md:gap-4">
+          <a
+            href={profile.resumeUrl}
+            download={profile.resumeFileName}
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs md:text-sm font-medium text-[#A7ADB5] hover:text-white transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            Resume
+          </a>
           <div className="hidden sm:block">
             <Button
               onClick={() => onNavigate('connect')}
@@ -126,7 +136,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               </button>
             );
           })}
-          <div className="pt-2 mt-1 border-t border-white/10 sm:hidden">
+          <div className="pt-2 mt-1 border-t border-white/10 flex flex-col gap-2">
+            <Button
+              href={profile.resumeUrl}
+              download={profile.resumeFileName}
+              variant="secondary"
+              size="sm"
+              icon={<Download className="w-4 h-4" />}
+              className="w-full justify-center rounded-xl"
+            >
+              Download Resume
+            </Button>
             <Button
               onClick={() => {
                 onNavigate('connect');

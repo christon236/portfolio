@@ -14,16 +14,17 @@ import {
   Clock,
   Globe,
   ExternalLink,
-  Download,
   CheckCircle2,
   Heart,
   Zap,
   Sparkles,
+  Download,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '../components/ui/Button';
 import { GlassPanel } from '../components/ui/GlassPanel';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { profile } from '../data/portfolioData';
 
 interface ConnectPageProps {
   onNavigateHome: (sectionId?: string) => void;
@@ -60,25 +61,25 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
               <div className="flex flex-col items-center gap-1.5 text-xs text-slate-300">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/25 text-[#22C55E] font-medium text-[11px]">
                   <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-                  <span>Open to opportunities</span>
+                  <span>Immediate joiner</span>
                 </div>
                 <div className="flex items-center gap-1 text-[#A7ADB5] text-xs">
                   <MapPin className="w-3.5 h-3.5 text-[#EF3F3F]" />
-                  <span>India</span>
+                  <span>Kanyakumari, TN</span>
                 </div>
               </div>
             </div>
 
             {/* Name, Role & Subtext */}
             <div className="flex flex-col">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight font-sans mb-1.5">
-                JOHN CHRISTAN 
+              <h1 className="whitespace-nowrap text-[clamp(26px,7vw,44px)] lg:text-[clamp(28px,2.6vw,40px)] font-extrabold tracking-tight text-white leading-tight font-sans mb-1.5">
+                {profile.name}
               </h1>
               <h2 className="text-lg sm:text-xl font-semibold text-slate-200 tracking-tight mb-3 font-sans">
-                Python Django Full-Stack Developer
+                {profile.role}
               </h2>
               <p className="text-xs sm:text-sm text-[#A7ADB5] leading-relaxed max-w-md font-sans">
-                Let's connect for opportunities, collaborations, and impactful digital solutions.
+                Looking for a Python Django Developer role in India. Immediate joiner, open to relocation.
               </p>
             </div>
           </div>
@@ -87,7 +88,9 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
           <div className="lg:col-span-6 xl:col-span-7 flex justify-end items-center -mt-4 lg:mt-0">
             <div className="relative w-full overflow-hidden hero-workstation-blend">
               <img
-                src="/images/hero_workstation.jpg"
+                src="/images/hero_workstation.webp"
+                width={1376}
+                height={768}
                 alt="Developer Workstation"
                 className="w-full h-auto object-cover select-none pointer-events-none"
                 loading="eager"
@@ -173,7 +176,7 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                   <div className="flex flex-col min-w-0">
                     <span className="text-[11px] font-medium text-[#A7ADB5] uppercase tracking-wider">Location</span>
                     <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                      Nagercoil, India
+                      {profile.location} · Open to relocation
                     </span>
                   </div>
                 </div>
@@ -215,10 +218,10 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-white/[0.02] border border-white/[0.05]">
                   <div className="flex items-center gap-2.5 text-[#EF3F3F] text-xs font-medium">
                     <Briefcase className="w-4 h-4 shrink-0" />
-                    <span className="text-slate-300">Current Role</span>
+                    <span className="text-slate-300">Seeking</span>
                   </div>
                   <span className="text-xs sm:text-[13px] font-semibold text-white text-right">
-                    Full-Stack Developer
+                    Python Django Developer role
                   </span>
                 </div>
 
@@ -226,10 +229,10 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-white/[0.02] border border-white/[0.05]">
                   <div className="flex items-center gap-2.5 text-[#EF3F3F] text-xs font-medium">
                     <Calendar className="w-4 h-4 shrink-0" />
-                    <span className="text-slate-300">Years of Experience</span>
+                    <span className="text-slate-300">Experience</span>
                   </div>
                   <span className="text-xs sm:text-[13px] font-semibold text-white text-right">
-                    1+ Years
+                    2 dev internships + freelance client work
                   </span>
                 </div>
 
@@ -240,7 +243,7 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                     <span className="text-slate-300">Primary Skills</span>
                   </div>
                   <span className="text-xs sm:text-[13px] font-semibold text-white text-right truncate max-w-[260px]">
-                    Python, Django, React, TypeScript, REST API, MySQL
+                    Python, Django, DRF, React, REST APIs, MySQL
                   </span>
                 </div>
 
@@ -248,10 +251,10 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-white/[0.02] border border-white/[0.05]">
                   <div className="flex items-center gap-2.5 text-[#EF3F3F] text-xs font-medium">
                     <Building className="w-4 h-4 shrink-0" />
-                    <span className="text-slate-300">Work Preference</span>
+                    <span className="text-slate-300">Location</span>
                   </div>
                   <span className="text-xs sm:text-[13px] font-semibold text-white text-right">
-                    Remote / Hybrid / On-site
+                    Open to relocation · On-site / Hybrid / Remote
                   </span>
                 </div>
 
@@ -259,10 +262,10 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-white/[0.02] border border-white/[0.05]">
                   <div className="flex items-center gap-2.5 text-[#EF3F3F] text-xs font-medium">
                     <Clock className="w-4 h-4 shrink-0" />
-                    <span className="text-slate-300">Availability</span>
+                    <span className="text-slate-300">Notice Period</span>
                   </div>
                   <span className="text-xs sm:text-[13px] font-semibold text-[#22C55E] text-right">
-                    Available for new opportunities
+                    Immediate joiner
                   </span>
                 </div>
 
@@ -420,13 +423,13 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 className="mb-4"
               />
               <p className="text-xs sm:text-sm text-[#A7ADB5] leading-relaxed mb-6 font-sans">
-                I build scalable web applications, clean backend systems, and intuitive user experiences using Python, Django, and modern technologies. I enjoy turning ideas into impactful digital solutions and collaborating on projects that make a difference.
+                Python Django Full Stack Developer building production web applications with Django, Django REST Framework, React and MySQL. I delivered an ISBN inventory system that manages 40,000+ books and a live Shopify store migration for a Dubai client, after full stack internships at Geosys IT Solutions and Luminar Technolab.
               </p>
             </div>
 
             {/* Skill Badges */}
             <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-              {['Clean Code', 'Scalable Systems', 'Problem Solver', 'Always Learning', 'Team Player'].map((tag) => (
+              {['REST APIs', 'Django ORM', 'Auth & Permissions', 'Third-party API integration', 'Git & code review'].map((tag) => (
                 <span
                   key={tag}
                   className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs text-slate-300 font-medium inline-flex items-center gap-1.5"
@@ -455,25 +458,33 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
                 WANT TO KNOW MORE ABOUT MY WORK?
               </h3>
               <p className="text-xs sm:text-sm text-[#A7ADB5] leading-relaxed mb-6 font-sans">
-                Check out my projects, case studies, and experience.
+                Read the BookHero case study: a scan-to-Shopify inventory system for 40,000+ books.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Button
-                onClick={() => onNavigateHome('projects')}
+                href="#/project/bookhero-inventory"
                 variant="primary"
                 size="md"
                 icon={<Code2 className="w-4 h-4" />}
                 className="px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl"
               >
-                View Portfolio
+                Read Case Study
               </Button>
 
               <Button
-                href="/John_Christan_Resume.pdf"
-                download="John_Christan_Resume.pdf"
-                target="_blank"
+                onClick={() => onNavigateHome('projects')}
+                variant="secondary"
+                size="md"
+                className="px-5 py-2.5 text-xs sm:text-sm font-medium rounded-xl"
+              >
+                All Projects
+              </Button>
+
+              <Button
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
                 variant="secondary"
                 size="md"
                 icon={<Download className="w-4 h-4 text-slate-300" />}
@@ -499,9 +510,9 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
               <Send className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-white mb-0.5">Let's build something great together.</h4>
+              <h4 className="text-sm font-bold text-white mb-0.5">Open to Python Django Developer roles.</h4>
               <p className="text-xs text-[#A7ADB5]">
-                I'm always excited to work on meaningful projects and collaborate with amazing people.
+                Immediate joiner · Open to relocation · English, Tamil, Malayalam
               </p>
             </div>
           </div>
@@ -509,11 +520,11 @@ export const ConnectPage: React.FC<ConnectPageProps> = ({ onNavigateHome }) => {
           <div className="flex items-center gap-4 text-xs text-[#A7ADB5] shrink-0">
             <div className="flex items-center gap-1.5">
               <Heart className="w-4 h-4 text-[#EF3F3F]" />
-              <span>Available for opportunities</span>
+              <span>Immediate joiner</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Zap className="w-4 h-4 text-[#F59E0B]" />
-              <span>Response within 24 hours</span>
+              <span>Open to relocation</span>
             </div>
           </div>
         </GlassPanel>

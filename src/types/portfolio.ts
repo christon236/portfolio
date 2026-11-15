@@ -13,8 +13,29 @@ export interface MetricItem {
 
 export interface TechSkill {
   name: string;
-  category: 'core' | 'framework' | 'tool' | 'database';
+  category: 'backend' | 'frontend' | 'database' | 'tool';
   iconKey: string;
+}
+
+export interface CaseStudyStep {
+  label: string;
+  detail: string;
+}
+
+export interface CaseStudyScreenshot {
+  src: string;
+  caption: string;
+}
+
+export interface CaseStudy {
+  overview: string;
+  problem: string;
+  solution: string;
+  role: string;
+  features: string[];
+  flow?: CaseStudyStep[];
+  results: string[];
+  screenshots?: CaseStudyScreenshot[];
 }
 
 export interface ProjectItem {
@@ -22,22 +43,36 @@ export interface ProjectItem {
   title: string;
   name: string;
   subtitle: string;
+  badge: string;
   description: string;
-  image: string;
+  highlights: string[];
+  image?: string;
+  /** Shown on the card when the image is a designed mockup, not a real screenshot */
+  imageNote?: string;
   tags: string[];
-  liveUrl: string;
-  githubUrl: string;
+  repos?: { label: string; url: string }[];
+  isPrivate?: boolean;
   featured?: boolean;
+  caseStudy?: CaseStudy;
 }
 
 export interface TimelineMilestone {
-  year: string;
+  period: string;
   title: string;
-  description: string;
+  company: string;
+  location?: string;
+  bullets: string[];
+}
+
+export interface EducationItem {
+  period: string;
+  title: string;
+  institution: string;
+  location: string;
 }
 
 export interface ContactInfo {
-  type: 'email' | 'github' | 'linkedin' | 'location';
+  type: 'email' | 'phone' | 'whatsapp' | 'github' | 'linkedin' | 'location';
   label: string;
   value: string;
   href?: string;

@@ -139,6 +139,66 @@ export const TechIcon: React.FC<TechIconProps> = ({ name, className = 'w-5 h-5' 
         </span>
       );
 
+    case 'drf':
+    case 'djangorestframework':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#FF6B6B', backgroundColor: '#3B0D0D', borderColor: '#FF6B6B80' }}>
+          DRF
+        </span>
+      );
+
+    case 'orm':
+    case 'djangoorm':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#44B78B', backgroundColor: '#092E20', borderColor: '#44B78B80' }}>
+          ORM
+        </span>
+      );
+
+    case 'auth':
+    case 'authpermissions':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#A78BFA', backgroundColor: '#2E1065', borderColor: '#A78BFA80' }}>
+          AUTH
+        </span>
+      );
+
+    case 'sqlite':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#5BA4E6', backgroundColor: '#0B2A47', borderColor: '#5BA4E680' }}>
+          SQLite
+        </span>
+      );
+
+    case 'sql':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#F59E0B', backgroundColor: '#3D2300', borderColor: '#F59E0B80' }}>
+          SQL
+        </span>
+      );
+
+    case 'postman':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#FF6C37', backgroundColor: '#3D1708', borderColor: '#FF6C3780' }}>
+          PM
+        </span>
+      );
+
+    case 'shopify':
+    case 'shopifyliquid':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#95BF47', backgroundColor: '#1F2E0B', borderColor: '#95BF4780' }}>
+          SHOP
+        </span>
+      );
+
+    case 'vscode':
+      return (
+        <span className="text-[9px] font-extrabold tracking-tight px-1 py-0.5 rounded border font-mono" style={{ color: '#3B9EEA', backgroundColor: '#0A2540', borderColor: '#3B9EEA80' }}>
+          VS
+        </span>
+      );
+
     default:
       return <div className="w-2.5 h-2.5 rounded-full bg-[#EF3F3F]" />;
   }

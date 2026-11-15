@@ -1,20 +1,12 @@
 ﻿import React from 'react';
 import { Code2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { skillsData } from '../../data/portfolioData';
+import { skillsData, skillGroups } from '../../data/portfolioData';
 import { GlassPanel } from '../ui/GlassPanel';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TechChip } from '../ui/TechChip';
 
 export const Skills: React.FC = () => {
-  // Split into row 1 (8 items) and row 2 (6 items)
-  const row1 = skillsData.slice(0, 8);
-  const row2 = skillsData.slice(8);
-
-  // Duplicate arrays to create a seamless infinite loop
-  const marqueeRow1 = [...row1, ...row1, ...row1];
-  const marqueeRow2 = [...row2, ...row2, ...row2, ...row2];
-
   return (
     <section id="skills" className="relative scroll-mt-28">
       <motion.div
@@ -24,39 +16,28 @@ export const Skills: React.FC = () => {
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
         <GlassPanel className="p-6 md:p-8">
-          <SectionHeader
-            icon={<Code2 className="w-5 h-5" />}
-            title="SKILLS / TECH STACK"
-          />
+          <SectionHeader icon={<Code2 className="w-5 h-5" />} title="TECHNICAL SKILLS" />
 
-          <div className="flex flex-col gap-4 overflow-hidden">
-            {/* Row 1: Scrolling Left */}
-            <div className="marquee-container py-1">
-              <div className="animate-marquee-left marquee-track gap-3.5 hover:[animation-play-state:paused]">
-                {marqueeRow1.map((skill, index) => (
-                  <TechChip
-                    key={`r1-${skill.name}-${index}`}
-                    name={skill.name}
-                    iconKey={skill.iconKey}
-                    index={index % row1.length}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Row 2: Scrolling Right */}
-            <div className="marquee-container py-1">
-              <div className="animate-marquee-right marquee-track gap-3.5 hover:[animation-play-state:paused]">
-                {marqueeRow2.map((skill, index) => (
-                  <TechChip
-                    key={`r2-${skill.name}-${index}`}
-                    name={skill.name}
-                    iconKey={skill.iconKey}
-                    index={(index % row2.length) + row1.length}
-                  />
-                ))}
-              </div>
-            </div>
+          {/* Grouped by area so a recruiter can match against a job description at a glance */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            {skillGroups.map((group) => {
+              const skills = skillsData.filter((s) => s.category === group.id);
+              return (
+                <div
+                  key={group.id}
+                  className="p-4 rounded-2xl bg-[#090C0F]/70 border border-white/[0.06] flex flex-col gap-3"
+                >
+                  <h3 className="text-xs font-semibold tracking-widest uppercase text-[#EF3F3F] font-mono">
+                    {group.label}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {skills.map((skill, index) => (
+                      <TechChip key={skill.name} name={skill.name} iconKey={skill.iconKey} index={index} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </GlassPanel>
       </motion.div>

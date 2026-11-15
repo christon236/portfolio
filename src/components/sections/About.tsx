@@ -23,14 +23,16 @@ export const About: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column: Bio Text */}
-            <div className="lg:col-span-4 xl:col-span-4">
-              <p className="text-sm md:text-[15px] text-[#A7ADB5] leading-relaxed font-sans pr-0 lg:pr-2">
-                {aboutData.bio}
-              </p>
+            <div className="lg:col-span-5 xl:col-span-5 flex flex-col gap-3">
+              {aboutData.bio.map((para) => (
+                <p key={para} className="text-sm md:text-[15px] text-[#A7ADB5] leading-relaxed font-sans pr-0 lg:pr-2">
+                  {para}
+                </p>
+              ))}
             </div>
 
             {/* Right Column: 4 Metric Cards */}
-            <div className="lg:col-span-8 xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div className="lg:col-span-7 xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {aboutData.metrics.map((metric, index) => (
                 <MetricCard
                   key={metric.id}

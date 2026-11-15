@@ -14,12 +14,14 @@ A premium, production-quality personal developer portfolio website for **John Ch
 
 - **Futuristic Dark Agency Aesthetic**: Deep charcoal (`#07090B`) palette, glassmorphic panels, and selective red accents (`#EF3F3F`).
 - **Seamless Hero Composition**: Cinematic developer workstation visual seamlessly blended into the background canvas with ambient red backlighting.
-- **Dual-Track Tech Stack Marquee**: Continuous 60fps infinite marquee with official technology logos and interactive hover pause.
-- **Featured Projects**:
-  - **ENTRIX – Gym Management Platform**: Full-stack Django & Python management dashboard.
-  - **Geosys Corporate Website**: Production website built for Geosys IT Solutions ([Live Site](https://geosys.geoassets.co.in/)).
-- **Connected Journey Timeline**: Desktop connected horizontal milestone flow converting into an adaptive vertical timeline on mobile.
-- **Dedicated Connect Page (`#/connect`)**: Live status indicators (`Open to opportunities`), full contact cards, WhatsApp integration, profile specifications, and downloadable resume.
+- **Grouped Technical Skills**: Backend / Frontend / Databases / Tools, matching the resume.
+- **Featured Projects** (with case-study pages at `#/project/<id>`):
+  - **BookHero – ISBN Inventory Automation** (freelance, Dubai client): Django + React system managing 40,000+ book records.
+  - **BookHero.ae – Shopify Theme Migration to Dawn** (freelance, Dubai client).
+  - **Geosys Corporate Website** (internship): Django REST backend + React frontend with an inline admin panel.
+  - **ENTRIX – Gym Management System**: Django app with Admin/Member/Trainer portals and eSSL biometric attendance.
+- **Experience Timeline**: Roles with resume bullets, plus education, certifications and availability.
+- **Dedicated Connect Page (`#/connect`)**: Availability badge (`Immediate joiner`), full contact cards, WhatsApp integration, profile specifications, and downloadable resume.
 - **One-Click Direct Resume Download**: Direct download trigger for `John_Christan_Resume.pdf`.
 - **Fully Responsive**: Optimized for Ultra-Wide (1920px), Desktop (1440px), Laptop (1024px), Tablet (768px), and Mobile (390px/375px).
 

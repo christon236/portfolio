@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { Calendar, Code2, Trophy, Rocket } from 'lucide-react';
+import { Calendar, Code2, Trophy, Rocket, Database, Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface MetricCardProps {
@@ -24,6 +24,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         return <Code2 className="w-5 h-5 md:w-6 md:h-6 text-[#EF3F3F]" />;
       case 'trophy':
         return <Trophy className="w-5 h-5 md:w-6 md:h-6 text-[#EF3F3F]" />;
+      case 'database':
+        return <Database className="w-5 h-5 md:w-6 md:h-6 text-[#EF3F3F]" />;
+      case 'briefcase':
+        return <Briefcase className="w-5 h-5 md:w-6 md:h-6 text-[#EF3F3F]" />;
       case 'rocket':
         return <Rocket className="w-5 h-5 md:w-6 md:h-6 text-[#EF3F3F]" />;
       default:
@@ -31,7 +35,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     }
   };
 
-  const isNumeric = value.includes('+');
+  const isNumeric = /\d/.test(value);
 
   return (
     <motion.div
@@ -56,7 +60,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         >
           {value}
         </span>
-        <span className="text-xs sm:text-[13px] text-[#A7ADB5] font-normal leading-normal whitespace-nowrap mt-0.5">
+        <span className="text-xs sm:text-[13px] text-[#A7ADB5] font-normal leading-normal mt-0.5">
           {label}
         </span>
       </div>

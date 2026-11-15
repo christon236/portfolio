@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           <span className="text-white">J</span>
           <span className="text-[#EF3F3F]">C</span>
         </span>
-        <span>© 2026 John Christan. Built with React & TypeScript.</span>
+        <span>© 2026 John Christan J. Built with React & TypeScript.</span>
       </div>
 
       <button
