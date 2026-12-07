@@ -288,7 +288,7 @@ export const timelineData: TimelineMilestone[] = [
   },
   {
     period: 'Nov 2025 – May 2026',
-    title: 'Python Full Stack Developer Intern',
+    title: 'Python Full Stack Development',
     company: 'Luminar Technolab',
     location: 'Trivandrum, India',
     bullets: [

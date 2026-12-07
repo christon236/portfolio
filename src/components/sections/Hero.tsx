@@ -33,7 +33,7 @@ export const Hero: React.FC = () => {
           <div className="inline-flex items-center gap-1.5 mb-2.5 text-xs md:text-sm lg:text-[15px] font-mono font-medium text-[#EF3F3F] tracking-wide">
             {heroData.developerTag}
           </div>
-
+ 
           {/* Hero Name */}
           <h1 className="whitespace-nowrap text-[clamp(30px,9.6vw,72px)] lg:text-[clamp(44px,4.8vw,72px)] font-extrabold tracking-[-0.025em] text-white leading-[1] mb-3 font-sans">
             {heroData.name}
